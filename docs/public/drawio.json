@@ -1,0 +1,12 @@
+{
+  "Gg2b-UC-ow7QmlThyTZI-1": {
+    "title": "元素 A",
+    "description": "这是第一个元素的简要说明，点击可以跳转到导航页面",
+    "link": "/nav/a"
+  },
+  "Gg2b-UC-ow7QmlThyTZI-2": {
+    "title": "元素 B",
+    "description": "这是第二个元素的简要说明，点击可以跳转到测试页面",
+    "link": "/nav/b"
+  }
+}
