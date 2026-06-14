@@ -119,14 +119,22 @@ const handleSvgClick = (event: MouseEvent) => {
     const linkConfig = linksMap.value[elementId]
     // 确保路径以 / 开头，并且不包含 .md 扩展名
     let path = linkConfig.link
+    // 1. 如果是外部链接 (http/https)，直接新窗口打开
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      window.open(path, '_blank')
+      return
+    }
+
+    // 2. 内部路径处理
     if (!path.startsWith('/')) {
       path = '/' + path
     }
-    // 移除 .md 扩展名（如果存在）
-    path = path.replace(/\.md$/, '')
-
+    // 移除 .md 扩展名（仅针对 md 文件）
+    if (path.endsWith('.md')) {
+      path = path.replace(/\.md$/, '')
+    }
     // 使用 window.location 进行导航，VitePress 会拦截并处理路由
-    window.location.href = path
+    window.open(path, '_blank')
   }
 }
 
